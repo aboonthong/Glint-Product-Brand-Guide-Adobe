@@ -18,13 +18,23 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
-        /* High-prominence, 3x thick exit icon in the dFlip control bar */
+        /* Suppress Download PDF File option in DearFlip control bar and "..." overflow menu */
+        .df-ui-wrapper .df-ui-download,
+        .df-ui-controls .df-ui-download,
+        .df-ui-more-menu .df-ui-download,
+        a.df-ui-download,
+        a[download] {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        /* High-prominence, 3x thick exit icon in the dFlip control bar (15% larger: 18.4px) */
         .df-ui-btn.df-custom-exit {
             cursor: pointer !important;
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
-            font-size: 16px !important;
+            font-size: 18.4px !important;
             font-weight: 900 !important;
             color: #111111 !important;
             opacity: 1 !important;
@@ -45,6 +55,13 @@
             transform: scale(1.15);
         }
     </style>
+
+    <!-- Set book options BEFORE dflip.min.js initializes -->
+    <script>
+        var option_df_manual_book = {
+            enableDownload: false
+        };
+    </script>
 </head>
 <body>
 
@@ -65,13 +82,19 @@
             if (window.history.length > 1) {
                 window.history.back();
             } else {
-                window.location.href = "https://yourportfoliodomain.com";
+                window.location.href = "https://aunnop.myportfolio.com";
             }
         }
 
         $(document).ready(function() {
             var checkCount = 0;
             var pollInterval = setInterval(function() {
+                // Remove any Download PDF File button from the DOM
+                $('.df-ui-download, a[download]').remove();
+                $('.df-ui-btn').filter(function() {
+                    return $(this).text().indexOf('Download') !== -1;
+                }).remove();
+
                 var $controls = $('.df-ui-controls');
                 if ($controls.length && !$('.df-custom-exit').length) {
                     var $exitBtn = $(
